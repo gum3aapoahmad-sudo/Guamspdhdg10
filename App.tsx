@@ -11,20 +11,14 @@ import LatestUpdates from './components/LatestUpdates';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
-import Preloader from './components/Preloader';
 import { SERVICES } from './constants';
 
 const App: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
-  const [loading, setLoading] = useState(true);
 
   const toggleTheme = () => {
     setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
   };
-
-  if (loading) {
-    return <Preloader onComplete={() => setLoading(false)} />;
-  }
 
   return (
     <div className={`min-h-screen theme-transition ${theme === 'light' ? 'theme-light' : ''} bg-[var(--bg-color)] text-[var(--text-color)]`}>
